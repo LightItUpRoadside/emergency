@@ -306,6 +306,68 @@ footer {
 .roadside-faq a { color: #ffd21c; text-decoration: underline; }
 @media (max-width: 600px) { .roadside-faq { padding: 20px 16px; } .roadside-faq h2 { font-size: 25px; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Emergency Fuel Delivery",
+  "serviceType": "Emergency Fuel Delivery",
+  "url": "https://lightituproadside.com/fuel-delivery-el-paso/",
+  "description": "Mobile emergency fuel delivery in El Paso, starting at $45.",
+  "areaServed": {
+    "@type": "City",
+    "name": "El Paso",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "Texas"
+    }
+  },
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Light It Up Roadside",
+    "url": "https://lightituproadside.com/",
+    "telephone": "+1-915-247-2969",
+    "@id": "https://lightituproadside.com/#business"
+  }
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17781053338"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17781053338');
+</script>
+<script>
+  function updateRoadsidePhone(formattedNumber, mobileNumber) {
+    var dial = String(mobileNumber || formattedNumber || '').replace(/[^0-9+]/g, '');
+    if (!/^\+?[0-9]{7,15}$/.test(dial)) return;
+    function updateLinks() {
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
+        var original = link.getAttribute('href').replace(/\D/g, '');
+        if (original !== '19152472969' && original !== '9152472969' && !link.hasAttribute('data-roadside-call')) return;
+        link.setAttribute('data-roadside-call', 'true');
+        link.setAttribute('href', 'tel:' + dial);
+        var walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          node.nodeValue = node.nodeValue.replace(/\(915\)\s*247-2969|915-247-2969|9152472969/g, function() {
+            return formattedNumber || dial;
+          });
+        }
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateLinks, {once: true});
+    } else {
+      updateLinks();
+    }
+  }
+  gtag('config', 'AW-17781053338/pzqUCL2c7uocEJqv1Z5C', {
+    'phone_conversion_number': '(915) 247-2969',
+    'phone_conversion_callback': updateRoadsidePhone
+  });
+</script>
 </head>
 
 <body>
